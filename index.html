@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink English Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo" onclick="showPage('home')">Pink English</div>
+    <nav class="nav">
+        <a href="#" onclick="showPage('home')">Trang chủ</a>
+        <a href="#" onclick="showPage('courses')">Khóa học</a>
+        <a href="#" onclick="showPage('about')">Giới thiệu</a>
+        <a href="#" onclick="showPage('contact')">Liên hệ</a>
+		<a href="#" onclick="showPage('Lab Thực Hành')">Lab Thực Hành</a>
+
+    </nav>
+    <button class="cart-btn" onclick="showPage('cart')">Giỏ hàng <span id="cart-count">0</span></button>
+</header>
+
+<div class="menu-bar">
+    <button onclick="filterCourses('all')">Tất cả</button>
+    <button onclick="filterCourses('Giao tiếp')">Giao tiếp</button>
+    <button onclick="filterCourses('IELTS')">IELTS</button>
+    <button onclick="filterCourses('TOEIC')">TOEIC</button>
+    <button onclick="filterCourses('Mất gốc')">Mất gốc</button>
+</div>
+
+<main>
+    <section id="home" class="page active">
+        <section class="banner">
+            <div class="banner-content">
+                <h1>Học tiếng Anh dễ hiểu, nhẹ nhàng và hiệu quả</h1>
+                <p>Khóa học tiếng Anh online dành cho học sinh, sinh viên và người đi làm. Lộ trình rõ ràng, học mọi lúc mọi nơi.</p>
+                <button class="primary-btn" onclick="showPage('courses')">Xem khóa học</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Danh mục khóa học</h2>
+            <div class="categories">
+                <div class="category-card" onclick="filterCourses('Giao tiếp')"><h3>Giao tiếp</h3><p>Tự tin nói tiếng Anh hằng ngày.</p></div>
+                <div class="category-card" onclick="filterCourses('IELTS')"><h3>IELTS</h3><p>Lộ trình luyện thi từ cơ bản đến nâng cao.</p></div>
+                <div class="category-card" onclick="filterCourses('TOEIC')"><h3>TOEIC</h3><p>Luyện nghe đọc, tăng điểm nhanh.</p></div>
+                <div class="category-card" onclick="filterCourses('Mất gốc')"><h3>Mất gốc</h3><p>Học lại tiếng Anh từ con số 0.</p></div>
+            </div>
+        </section>
+
+        <section class="section soft-bg">
+            <h2 class="section-title">Vì sao chọn Pink English?</h2>
+            <div class="features">
+                <div class="feature-card"><h3>Lộ trình rõ ràng</h3><p>Bài học được chia nhỏ theo cấp độ, dễ học và dễ theo dõi.</p></div>
+                <div class="feature-card"><h3>Hỗ trợ tận tình</h3><p>Học viên được tư vấn lộ trình và hỗ trợ trong quá trình học.</p></div>
+                <div class="feature-card"><h3>Học linh hoạt</h3><p>Có thể học trên điện thoại, laptop hoặc máy tính bảng.</p></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Khóa học nổi bật</h2>
+            <div class="courses" id="featured-courses"></div>
+        </section>
+    </section>
+
+    <section id="courses" class="page section">
+        <h2 class="section-title">Tất cả khóa học</h2>
+        <div class="courses" id="course-list"></div>
+    </section>
+
+    <section id="course-detail" class="page section">
+        <div id="detail-content"></div>
+    </section>
+
+    <section id="cart" class="page section">
+        <h2 class="section-title">Giỏ hàng khóa học</h2>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+            <h3>Tổng tiền: <span id="cart-total">0đ</span></h3>
+            <button class="primary-btn" onclick="showPage('checkout')">Thanh toán</button>
+        </div>
+    </section>
+
+    <section id="checkout" class="page section">
+        <h2 class="section-title">Thông tin thanh toán</h2>
+        <form class="checkout-form" onsubmit="placeOrder(event)">
+            <label>Họ và tên</label>
+            <input type="text" id="student-name" placeholder="Nhập họ tên" required>
+
+            <label>Số điện thoại</label>
+            <input type="tel" id="student-phone" placeholder="Nhập số điện thoại" required>
+
+            <label>Email</label>
+            <input type="email" id="student-email" placeholder="Nhập email" required>
+
+            <label>Phương thức thanh toán</label>
+            <select id="payment-method">
+                <option>Chuyển khoản ngân hàng</option>
+                <option>Ví điện tử</option>
+                <option>Thanh toán sau khi tư vấn</option>
+            </select>
+
+            <div class="checkout-total">Tổng đơn hàng: <span id="checkout-total">0đ</span></div>
+            <button class="primary-btn" type="submit">Xác nhận thanh toán</button>
+        </form>
+    </section>
+
+    <section id="about" class="page section">
+        <h2 class="section-title">Giới thiệu</h2>
+        <div class="about-box">
+            <p>Pink English Academy là website bán khóa học tiếng Anh online với phong cách học nhẹ nhàng, dễ hiểu và phù hợp với người Việt.</p>
+            <p>Chúng tôi cung cấp các khóa học tiếng Anh giao tiếp, IELTS, TOEIC và khóa học dành cho người mất gốc.</p>
+           
+           </div>
+        </div>
+    </section>
+
+    <section id="contact" class="page section">
+        <h2 class="section-title">Liên hệ</h2>
+        <div class="about-box">
+            <p><b>Hotline:</b> 0909 123 456</p>
+            <p><b>Email:</b> pinkenglish@gmail.com</p>
+            <p><b>Địa chỉ:</b> TP. Hồ Chí Minh</p>
+        </div>
+    </section>
+	<section id="Lab Thực Hành" class="page section">
+            <div class="about-box">
+                <div class="labs my-5">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 col-6 mt-3">
+              <div class="card h-100">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title">Lab01: HTML</a></h5>
+                        <p class="card-text"><a href="Lab01/lab1_bai3.html">Lab1_3</a></p>
+                        <p class="card-text"><a href="Lab01/lab1_bai4.html">Lab1_4</a></p>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6 mt-3">
+              <div class="card h-100">
+                <div class="card-body  d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title">Lab02: Table &amp; List</a></h5>
+                        <p class="card-text"><a href="Lab02/lab02_bai1.html">Lab2_1</a></p>
+                        <p class="card-text"><a href="Lab02/lab02_bai2.html">Lab2_2</a></p>
+                        <p class="card-text"><a href="Lab02/lab02_bai3.html">Lab2_3</a></p>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6 mt-3">
+              <div class="card h-100">
+                <div class="card-body  d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title">Lab03: Frame &amp; Form</a></h5>
+                        <p class="card-text"><a href="Lab03/Vi_du_Lab01/lab03_bai1.html">Lab3_1</a></p>
+                        <p class="card-text"><a href="Lab03/Vi_du_Lab01/lab03_bai2.html">Lab3_2</a></p>
+                        <p class="card-text"><a href="Lab03/Vi_du_Lab01/lab03_bai3.html">Lab3_3</a></p>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6 mt-3">
+              <div class="card h-100">
+                <div class="card-body  d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title">Lab04: CSS cơ bản</a></h5>
+                        <p class="card-text"><a href="Lab04/Vi_du/lab04_bai1.html">Lab4_1</a></p>
+                        <p class="card-text"><a href="Lab04/Vi_du/lab04_bai2.html">Lab4_2</a></p>
+                        <p class="card-text"><a href="Lab04/Vi_du/lab04_bai3.html">Lab4_3</a></p>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6 mt-3">
+              <div class="card h-100">
+                <div class="card-body  d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title">Lab05: Các thuộc tính CSS</a></h5>
+                        <p class="card-text"><a href="Lab05/Vi_du/lab05_menu.html">Lab5_1</a></p>
+                        <p class="card-text"><a href="Lab05/Bai_2/index.html">Lab5_2</a></p>
+                        <p class="card-text"><a href="Lab05/Bai_2/lab05_bai3.html">Lab5_3</a></p>
+						<p class="card-text"><a href="Lab05/Bai_4/lab05_bai4.html">Lab5_4</a></p>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6 mt-3">
+              <div class="card h-100">
+                <div class="card-body  d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title">Lab06: Xây dựng layout responsive bằng CSS</a></h5>
+                        <p class="card-text"><a href="Lab06/Bai_1/index.html">Lab6_1</a></p>
+                        <p class="card-text"><a href="Lab06/Bai_2_Minh_hoa_layout/lab06_Bai2.html">Lab6_2</a></p>
+                        <p class="card-text"><a href="Lab06/Bai_2_Minh_hoa_layout/lab06_Bai3.html">Lab6_3</a></p>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6 mt-3">
+              <div class="card h-100">
+                <div class="card-body  d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title">Lab07: Javascript</a></h5>
+                        <p class="card-text"><a href="Lab07/Vi_du/index.html">Lab7_1</a></p>
+                        <p class="card-text"><a href="Lab07/demo_bai_2/index.html">Lab7_2</a></p>
+                    </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6 mt-3">
+              <div class="card h-100">
+                <div class="card-body  d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="card-title">Lab08: Javascript nâng cao</a></h5>
+                        <p class="card-text"><a href="Lab08/lab08_slider.html">Lab8_1</a></p>
+                        <p class="card-text"><a href="Lab08/lab08_slider_auto.html">Lab8_2</a></p>
+                        <p class="card-text"><a href="Lab08/lab08_json.html">Lab8_3</a></p>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+            </div>
+        </section>
+</main>
+
+<footer class="footer">
+    <p>© 2026 Pink English Academy</p>
+    <p>Website bán khóa học tiếng Anh online</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
